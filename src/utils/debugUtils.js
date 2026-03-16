@@ -1,4 +1,3 @@
-// Функция для демонстрации console.table
 export const logTasksTable = (tasks) => {
   console.group('📋 Список задач');
   console.table(tasks.map(({ id, title, priority, status }) => ({
@@ -10,9 +9,8 @@ export const logTasksTable = (tasks) => {
   console.groupEnd();
 };
 
-// Функция с точками останова для демонстрации Sources
 export const calculateTaskStats = (tasks) => {
-  debugger; // Точка останова
+  debugger; 
   
   const total = tasks.length;
   const completed = tasks.filter(t => t.status === 'completed').length;
@@ -21,7 +19,7 @@ export const calculateTaskStats = (tasks) => {
   
   const completionRate = total > 0 ? (completed / total * 100).toFixed(1) : 0;
   
-  debugger; // Еще одна точка останова
+  debugger; 
   
   return {
     total,
@@ -32,10 +30,25 @@ export const calculateTaskStats = (tasks) => {
   };
 };
 
-// Функция для демонстрации производительности
 export const measurePerformance = (fn, label) => {
   console.time(label);
   const result = fn();
   console.timeEnd(label);
   return result;
+};
+
+export const setupDragDropDebug = () => {
+  document.addEventListener('dragstart', (e) => {
+    console.group('🖱️ Drag Start Event');
+    console.log('Target:', e.target);
+    console.log('Data:', e.dataTransfer);
+    console.groupEnd();
+  });
+
+  document.addEventListener('drop', (e) => {
+    console.group('📌 Drop Event');
+    console.log('Target:', e.target);
+    console.log('Position:', { x: e.clientX, y: e.clientY });
+    console.groupEnd();
+  });
 };

@@ -86,7 +86,6 @@ describe('Task Utilities', () => {
     const date = '2025-03-16';
     const formatted = formatDate(date);
     
-    // Проверяем, что результат - строка и содержит месяц
     expect(typeof formatted).toBe('string');
     expect(formatted).toMatch(/март|16|2025/);
   });
